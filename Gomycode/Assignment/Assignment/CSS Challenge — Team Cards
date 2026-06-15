@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Challenge — Team Cards</title>
+    <link rel="stylesheet" href="challenge-styles.css">
+
+</head>
+
+<body>
+
+    <!--
+    ===================================================
+    CSS CHALLENGE · Team Cards
+    1. Open challenge-solution.html to see the TARGET.
+    2. Add your own classes to the elements below.
+    3. Style EVERYTHING in challenge-styles.css. Research the 🔍 bits.
+    Images already work (they load from the web). You can
+    change the ?img=NN number to pick a different face.
+    ===================================================
+  -->
+
+    <h1>Our Team</h1>
+
+    <!-- TODO: this wrapper should hold the 3 cards in a responsive row -->
+    <div class="card-wrapper">
+
+        <!-- ===== CARD 1 ===== -->
+        <div class="card">
+            <img class="avatar" src="https://i.pravatar.cc/300?img=12" alt="Aisha's photo">
+            <span class="status"></span>
+            <h3 class="name">Aisha Bello</h3>
+            <p class="role">Frontend Developer</p>
+            <p class="bio">Loves clean UI, coffee, and arguing about tabs vs spaces.</p>
+            <div class="tags">
+                <span>React</span>
+                <span>CSS</span>
+                <span>Figma</span>
+            </div>
+            <button class="follow-btn">Follow</button>
+        </div>
+
+        <!-- ===== CARD 2 ===== -->
+        <div class="card">
+            <span class="status"></span>
+            <img src="https://i.pravatar.cc/300?img=33" alt="Tunde's photo">
+            <span class="status"></span>
+            <h3 class="name">Tunde Okafor</h3>
+            <p class="role">Backend Engineer</p>
+            <p>Turns coffee into APIs. Will optimise a query for fun.</p>
+            <div class="tags">
+                <span>Node</span>
+                <span>SQL</span>
+                <span>Docker</span>
+            </div>
+            <button class="follow-btn">Follow</button>
+        </div>
+
+        <!-- ===== CARD 3 ===== -->
+        <div class="card">
+            <span class="status"></span>
+            <h3 class="name">Chioma Eze</h3>
+            <p class="role">Product Designer</p>
+            <img src="https://i.pravatar.cc/300?img=45" alt="Chioma's photo">
+            <p>Pixel-perfectionist. Thinks in user flows and whitespace.</p>
+            <div class="tags">
+                <span>UX</span>
+                <span>Figma</span>
+                <span>CSS</span>
+            </div>
+            <button class="follow-btn">Follow</button>
+        </div>
+
+    </div>
+
+</body>
+
+
+</div>
+
+</body>
+
+</html>
