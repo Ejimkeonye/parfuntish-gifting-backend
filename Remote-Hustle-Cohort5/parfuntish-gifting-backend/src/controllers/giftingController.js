@@ -1,4 +1,5 @@
 const giftingService = require('../services/giftingService');
+const { verifyAndConfirmPaystackPayment } = require('../services/paymentHook');
 
 function campaigns(req, res, next) {
   try {
@@ -27,4 +28,17 @@ function statusByReference(req, res, next) {
   }
 }
 
-module.exports = { campaigns, contribute, statusByReference };
+async function verifyContribution(req, res, next) {
+  try {
+    const result = await verifyAndConfirmPaystackPayment(req.params.reference);
+    res.status(200).json({
+      success: true,
+      message: result.paid ? 'Payment verified and confirmed' : 'Payment still pending',
+      data: result,
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+module.exports = { campaigns, contribute, statusByReference, verifyContribution };

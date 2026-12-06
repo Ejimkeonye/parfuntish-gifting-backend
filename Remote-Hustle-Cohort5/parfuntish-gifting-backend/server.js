@@ -8,7 +8,13 @@ const errorHandler = require('./src/middleware/errorHandler');
 const app = express();
 
 app.use(cors({ origin: env.webUrl, credentials: true }));
-app.use(express.json());
+app.use(
+  express.json({
+    verify: (req, _res, buf) => {
+      req.rawBody = buf;
+    },
+  })
+);
 
 app.get('/health', (req, res) => {
   res.status(200).json({
