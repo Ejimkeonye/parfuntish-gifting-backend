@@ -27,9 +27,9 @@ Every endpoint returns a uniform JSON envelope so frontend and mobile clients ca
   "success": true,
   "message": "Action completed successfully",
   "data": {}
-}
+}```
 
- ```jSON
+ ```json
 {
   "success": false,
   "message": "Descriptive error message",
@@ -39,8 +39,7 @@ Every endpoint returns a uniform JSON envelope so frontend and mobile clients ca
       "message": "Valid email address is required"
     }
   ]
-}
-```
+}```
 
 ---
 
@@ -82,8 +81,9 @@ Every endpoint returns a uniform JSON envelope so frontend and mobile clients ca
   "email": "dickson@example.com",
   "password": "StrongPassword123!"
 }
+```
 
-```JSON
+```json
 {
   "success": true,
   "message": "Account registered successfully",
@@ -97,14 +97,16 @@ Every endpoint returns a uniform JSON envelope so frontend and mobile clients ca
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
   }
 }
+```
 
-```JSON
+```json
 {
   "email": "dickson@example.com",
   "password": "StrongPassword123!"
 }
+```
 
-```JSON
+```json
 {
   "success": true,
   "message": "Login successful",
@@ -117,8 +119,9 @@ Every endpoint returns a uniform JSON envelope so frontend and mobile clients ca
     "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
   }
 }
+```
 
-```JSON
+```json
 {
   "success": true,
   "message": "User profile retrieved",
@@ -129,14 +132,10 @@ Every endpoint returns a uniform JSON envelope so frontend and mobile clients ca
     "createdAt": "2026-12-06T12:00:00.000Z"
   }
 }
+```
 
 ---
 
-### Next Piece: Section 5 (Wishlist Endpoints)
-
-Paste this right below Section 4 and save (`Ctrl+S`):
-
-```markdown
 
 ---
 
@@ -174,8 +173,9 @@ Paste this right below Section 4 and save (`Ctrl+S`):
     }
   ]
 }
+```
 
-```JSON
+```json
 {
   "success": true,
   "message": "Wishlist retrieved successfully",
@@ -198,15 +198,17 @@ Paste this right below Section 4 and save (`Ctrl+S`):
     ]
   }
 }
+```
 
-```JSON
+```json
 {
   "title": "Birthday Wishlist",
   "description": "Tech and lifestyle items for my birthday",
   "isPublic": true
 }
+```
 
-```JSON
+```json
 {
   "success": true,
   "message": "Wishlist created successfully",
@@ -220,8 +222,9 @@ Paste this right below Section 4 and save (`Ctrl+S`):
     "createdAt": "2026-12-06T12:15:00.000Z"
   }
 }
+```
 
-```JSON
+```json
 {
   "name": "Sony WH-1000XM5 Headphones",
   "price": 450000,
@@ -229,8 +232,9 @@ Paste this right below Section 4 and save (`Ctrl+S`):
   "imageUrl": "https://example.com/headphones.png",
   "productUrl": "https://store.example.com/sony-xm5"
 }
+```
 
-```JSON
+```json
 {
   "success": true,
   "message": "Item added to wishlist",
@@ -245,8 +249,9 @@ Paste this right below Section 4 and save (`Ctrl+S`):
     "status": "AVAILABLE"
   }
 }
+```
 
-```JSON
+```json
 {
   "success": true,
   "message": "Item removed from wishlist",
@@ -255,6 +260,7 @@ Paste this right below Section 4 and save (`Ctrl+S`):
     "itemId": "itm_501"
   }
 }
+```
 
 ---
 
@@ -276,8 +282,9 @@ Paste this right below Section 4 and save (`Ctrl+S`):
   "currency": "NGN",
   "message": "Happy Birthday! Enjoy the headphones."
 }
+```
 
-```JSON
+```jSON
 {
   "success": true,
   "message": "Gift payment initialized",
@@ -287,14 +294,15 @@ Paste this right below Section 4 and save (`Ctrl+S`):
     "status": "PENDING",
     "payment": {
       "provider": "paystack",
-      "authorizationUrl": "[https://checkout.paystack.com/xyz123abc](https://checkout.paystack.com/xyz123abc)",
+      "authorizationUrl": "https://checkout.paystack.com/xyz123abc",
       "accessCode": "xyz123abc",
       "reference": "PRF_1733487300_901"
     }
   }
 }
+```
 
-```JSON
+```jSON
 {
   "success": true,
   "message": "Gift payment verified",
@@ -308,10 +316,12 @@ Paste this right below Section 4 and save (`Ctrl+S`):
     "paidAt": "2026-12-06T12:35:10.000Z"
   }
 }
+```
 
-```JSON
+```jSON
 {
   "success": true,
   "message": "Webhook processed",
   "data": {}
 }
+```
