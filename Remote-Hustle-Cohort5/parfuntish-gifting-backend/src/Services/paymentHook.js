@@ -1,64 +1,81 @@
-const store = require('../repositories/store');
-
-let paymentInitiator = async (contribution) => ({
-  provider: 'paystack_pending_adapter',
-  reference: contribution.paymentReference,
-  authorizationUrl: null,
-  status: contribution.status,
-});
-
-function registerPaymentInitiator(fn) {
-  if (typeof fn !== 'function') {
-    throw new Error('Payment initiator must be a function');
-  }
-  paymentInitiator = fn;
-}
+const env = require('../config/env');
+const storeModule = require('../repositories/store');
+const store = storeModule.store || storeModule;
 
 async function initializePayment(contribution) {
-  return paymentInitiator(contribution);
+  return {
+    reference: contribution.paymentReference,
+    amount: contribution.amount,
+    status: 'PENDING_PAYMENT',
+  };
 }
 
-function confirmContributionPayment(paymentReference) {
-  const contribution = store.contributions.find((c) => c.paymentReference === paymentReference);
+function confirmContributionPayment(paymentReference, paystackData = null) {
+  const list = store.contributions || [];
+  const contribution = list.find((c) => c.paymentReference === paymentReference);
+
   if (!contribution) {
-    const err = new Error('Contribution not found');
-    err.statusCode = 404;
-    throw err;
+    return null;
   }
 
   if (contribution.status !== 'PAID') {
     contribution.status = 'PAID';
-    contribution.paidAt = new Date().toISOString();
-
-    if (contribution.wishlistId) {
-      const wishlist = store.wishlists.find((w) => w.id === contribution.wishlistId);
-      if (wishlist) {
-        wishlist.raisedAmount = (wishlist.raisedAmount || 0) + contribution.amount;
-        if (contribution.itemId) {
-          const item = wishlist.items.find((i) => i.id === contribution.itemId);
-          if (item) {
-            item.fundedAmount = (item.fundedAmount || 0) + contribution.amount;
-            if (item.targetAmount && item.fundedAmount >= item.targetAmount) {
-              item.status = 'FUNDED';
-            }
-          }
-        }
-      }
-    }
-
-    if (contribution.campaignId) {
-      const campaign = store.campaigns.find((cmp) => cmp.id === contribution.campaignId);
-      if (campaign) {
-        campaign.raisedAmount = (campaign.raisedAmount || 0) + contribution.amount;
-      }
+    contribution.paidAt = contribution.paidAt || new Date().toISOString();
+    if (paystackData) {
+      contribution.paystackReference = paystackData.reference || paymentReference;
     }
   }
 
   return contribution;
 }
 
+async function verifyAndConfirmPaystackPayment(paymentReference) {
+  if (!env.paystackSecretKey) {
+    const err = new Error('PAYSTACK_SECRET_KEY is not configured');
+    err.statusCode = 500;
+    throw err;
+  }
+
+  const list = store.contributions || [];
+  const existingContribution =
+    list.find((c) => c.paymentReference === paymentReference) || null;
+
+  if (!existingContribution) {
+    const err = new Error('Contribution not found');
+    err.statusCode = 404;
+    throw err;
+  }
+
+  const response = await fetch(
+    `https://api.paystack.co/transaction/verify/${encodeURIComponent(paymentReference)}`,
+    {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${env.paystackSecretKey}`,
+      },
+    }
+  );
+
+  const payload = await response.json();
+  const paystackData = payload.data || null;
+  const paidOnPaystack = Boolean(
+    response.ok && payload.status && paystackData?.status === 'success'
+  );
+  const alreadyPaidLocally = existingContribution.status === 'PAID';
+
+  if (paidOnPaystack || alreadyPaidLocally) {
+    const contribution = alreadyPaidLocally
+      ? existingContribution
+      : confirmContributionPayment(paymentReference, paystackData);
+
+    return { paid: true, contribution, paystackData };
+  }
+
+  return { paid: false, contribution: existingContribution, paystackData };
+}
+
 module.exports = {
-  registerPaymentInitiator,
   initializePayment,
   confirmContributionPayment,
+  verifyAndConfirmPaystackPayment,
 };
